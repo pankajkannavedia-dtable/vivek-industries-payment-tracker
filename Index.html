@@ -22,7 +22,7 @@
   --shadow:0 8px 32px rgba(26,74,110,.14); --shadow-soft:0 4px 20px rgba(26,74,110,.10);
   --shadow-lg:0 24px 70px rgba(26,74,110,.22); --shadow-glow:0 8px 32px rgba(26,74,110,.22);
   --shadow-inset:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 2px rgba(26,74,110,.05),inset 1px 0 1px rgba(255,255,255,.55),inset -1px 0 1px rgba(255,255,255,.55);
-  --blur:28px; --blur-strong:40px; --radius:20px; --radius-sm:14px; --radius-xs:10px;
+  --blur:28px; --blur-strong:40px; --radius:0; --radius-sm:0; --radius-xs:0;
   --font:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Inter',system-ui,sans-serif;
   --font-head:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',system-ui,sans-serif;
   --ease:cubic-bezier(.25,.46,.45,.94); --ease-bounce:cubic-bezier(.34,1.56,.64,1); --ease-spring:cubic-bezier(.175,.885,.32,1.275);
@@ -39,25 +39,25 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 }
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:rgba(15,23,42,.18);border-radius:10px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb{background:rgba(15,23,42,.18);border-radius:0;border:2px solid transparent;background-clip:padding-box}
 
 /* LOGIN */
 #loginScreen{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .login-wrap{position:relative;z-index:1;width:100%;max-width:460px;padding:24px}
 .login-logo{text-align:center;margin-bottom:30px}
 .login-logo .brand{font-family:var(--font-head);font-size:2.6rem;font-weight:800;background:var(--grad-prime);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-1px}
-.login-logo .sub{font-size:.74rem;color:var(--text-3);letter-spacing:3px;text-transform:uppercase;margin-top:6px;font-weight:600}
-.login-card{background:var(--glass-strong);backdrop-filter:blur(var(--blur-strong)) saturate(200%);-webkit-backdrop-filter:blur(var(--blur-strong)) saturate(200%);border:1px solid var(--glass-border);border-radius:28px;padding:48px 44px;box-shadow:var(--shadow-lg),var(--shadow-inset);position:relative;overflow:hidden}
-.login-card::after{content:'';position:absolute;top:0;left:0;right:0;height:50%;border-radius:28px 28px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.45),transparent);pointer-events:none}
+.login-logo .sub{font-size:1.1rem;color:var(--text-3);letter-spacing:3px;text-transform:uppercase;margin-top:6px;font-weight:600}
+.login-card{background:var(--glass-strong);backdrop-filter:blur(var(--blur-strong)) saturate(200%);-webkit-backdrop-filter:blur(var(--blur-strong)) saturate(200%);border:1px solid var(--glass-border);border-radius:0;padding:48px 44px;box-shadow:var(--shadow-lg),var(--shadow-inset);position:relative;overflow:hidden}
+.login-card::after{content:'';position:absolute;top:0;left:0;right:0;height:50%;border-radius:0;background:linear-gradient(180deg,rgba(255,255,255,.45),transparent);pointer-events:none}
 .login-card h2{font-family:var(--font-head);font-size:1.7rem;font-weight:700;color:var(--text-1);margin-bottom:6px;letter-spacing:-.02em}
-.login-card .role-hint{font-size:.85rem;color:var(--text-3);margin-bottom:24px}
+.login-card .role-hint{font-size:1.1rem;color:var(--text-3);margin-bottom:24px}
 .form-group{margin-bottom:18px}
-.form-group label{display:block;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase}
-.form-group input,.form-group select{width:100%;background:rgba(255,255,255,.6);border:1px solid rgba(15,23,42,.1);border-radius:var(--radius-sm);padding:14px 16px;color:var(--text-1);font-family:var(--font);font-size:.95rem;outline:none;box-shadow:inset 0 1px 2px rgba(15,23,42,.04)}
+.form-group label{display:block;font-size:1.1rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase}
+.form-group input,.form-group select{width:100%;background:rgba(255,255,255,.6);border:1px solid rgba(15,23,42,.1);border-radius:0;padding:14px 16px;color:var(--text-1);font-family:var(--font);font-size:1.1rem;outline:none;box-shadow:inset 0 1px 2px rgba(15,23,42,.04)}
 .form-group input:focus,.form-group select:focus{border-color:var(--accent);background:rgba(255,255,255,.85);box-shadow:0 0 0 4px rgba(26,74,110,.12)}
-.btn-primary{width:100%;padding:15px;background:var(--grad-prime);border:none;border-radius:var(--radius-sm);color:#fff;font-size:1rem;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(26,74,110,.3),inset 0 1px 1px rgba(255,255,255,.4)}
+.btn-primary{width:100%;padding:15px;background:var(--grad-prime);border:none;border-radius:0;color:#fff;font-size:1.1rem;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(26,74,110,.3),inset 0 1px 1px rgba(255,255,255,.4)}
 .btn-primary:hover{transform:translateY(-2px)}
-.login-error{margin-top:12px;padding:12px 16px;background:rgba(192,57,43,.1);border:1px solid rgba(192,57,43,.3);border-radius:var(--radius-sm);font-size:.85rem;color:#a01f13;display:none}
+.login-error{margin-top:12px;padding:12px 16px;background:rgba(192,57,43,.1);border:1px solid rgba(192,57,43,.3);border-radius:0;font-size:1.1rem;color:#a01f13;display:none}
 .login-error.show{display:block}
 .btn-primary:disabled{opacity:.7;cursor:not-allowed}
 .btn-spinner-inline{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:btnSpinInline .7s linear infinite;vertical-align:middle;margin-right:6px}
@@ -65,83 +65,99 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 
 /* SHELL */
 #appShell{display:none;min-height:100vh}
-.sidebar{position:fixed;top:14px;left:14px;bottom:14px;width:248px;background:rgba(240,246,252,.96);border:1px solid var(--glass-border);border-radius:24px;z-index:100;overflow-y:auto;overflow-x:hidden;box-shadow:var(--shadow-lg),var(--shadow-inset);display:flex;flex-direction:column}
+.sidebar{position:fixed;top:8px;left:8px;bottom:8px;width:248px;background:rgba(240,246,252,.96);border:1px solid var(--glass-border);border-radius:0;z-index:100;overflow-y:auto;overflow-x:hidden;box-shadow:var(--shadow-lg),var(--shadow-inset);display:flex;flex-direction:column}
 .sb-brand{padding:22px 18px 16px;border-bottom:1px solid rgba(255,255,255,.15)}
 .sb-brand .sb-company{font-family:var(--font-head);font-size:1.4rem;font-weight:800;background:var(--grad-prime);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.5px}
-.sb-brand .sb-tagline{font-size:.66rem;color:var(--text-3);letter-spacing:1.5px;margin-top:3px;font-weight:500}
-.sb-user{display:flex;align-items:center;gap:12px;padding:13px 16px;margin:12px;background:rgba(26,74,110,.07);border:1px solid rgba(26,74,110,.14);border-radius:16px}
-.sb-avatar{width:38px;height:38px;border-radius:50%;background:var(--grad-prime);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;color:#fff;flex-shrink:0;box-shadow:0 4px 12px rgba(26,74,110,.28)}
-.sb-user-info .sb-uname{font-size:.9rem;font-weight:700;color:var(--text-1)}
-.sb-user-info .sb-urole{font-size:.68rem;color:var(--accent);text-transform:uppercase;letter-spacing:.8px;font-weight:600;margin-top:1px}
+.sb-brand .sb-tagline{font-size:1.1rem;color:var(--text-3);letter-spacing:1.5px;margin-top:3px;font-weight:500}
+.sb-user{display:flex;align-items:center;gap:12px;padding:13px 16px;margin:12px;background:rgba(26,74,110,.07);border:1px solid rgba(26,74,110,.14);border-radius:0}
+.sb-avatar{width:38px;height:38px;border-radius:50%;background:var(--grad-prime);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;color:#fff;flex-shrink:0;box-shadow:0 4px 12px rgba(26,74,110,.28)}
+.sb-user-info .sb-uname{font-size:1.1rem;font-weight:700;color:var(--text-1)}
+.sb-user-info .sb-urole{font-size:1.1rem;color:var(--accent);text-transform:uppercase;letter-spacing:.8px;font-weight:600;margin-top:1px}
 .sb-nav{flex:1;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
-.nav-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;cursor:pointer;color:var(--text-2);font-size:.93rem;font-weight:500;position:relative;transition:background .12s ease,color .12s ease}
+.nav-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:0;cursor:pointer;color:var(--text-2);font-size:1.1rem;font-weight:500;position:relative;transition:background .12s ease,color .12s ease}
 .nav-item:hover{background:rgba(26,74,110,.08);color:var(--text-1)}
 .nav-item.active{background:linear-gradient(135deg,rgba(26,74,110,.14),rgba(42,100,150,.09));color:var(--accent);font-weight:600}
-.nav-item.active::before{content:'';position:absolute;left:0;top:20%;height:60%;width:3px;background:var(--accent);border-radius:0 3px 3px 0}
-.sb-signout{margin:12px;padding:12px 16px;background:rgba(255,69,58,.06);border:1px solid rgba(255,69,58,.14);border-radius:14px;color:var(--accent3);font-size:.86rem;font-weight:600;cursor:pointer;text-align:center}
+.nav-item.active::before{content:'';position:absolute;left:0;top:20%;height:60%;width:3px;background:var(--accent);border-radius:0}
+.sb-signout{margin:12px;padding:12px 16px;background:rgba(255,69,58,.06);border:1px solid rgba(255,69,58,.14);border-radius:0;color:var(--accent3);font-size:1.1rem;font-weight:600;cursor:pointer;text-align:center}
 .sb-signout:hover{background:rgba(255,69,58,.12)}
-.topbar{position:fixed;top:14px;left:278px;right:14px;height:60px;background:#f0f7fb;border:1px solid var(--glass-border);border-radius:20px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:99;box-shadow:var(--shadow-soft),var(--shadow-inset)}
+.topbar{position:fixed;top:8px;left:264px;right:8px;min-height:60px;background:#f0f7fb;border:1px solid var(--glass-border);border-radius:0;display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:99;box-shadow:var(--shadow-soft),var(--shadow-inset)}
 .topbar-title{font-family:var(--font-head);font-size:1.15rem;font-weight:700;color:var(--text-1);letter-spacing:-.02em}
-.main{margin-left:278px;padding-top:88px;padding-left:18px;padding-right:18px;min-height:100vh}
+.main{margin-left:264px;padding-top:84px;padding-left:8px;padding-right:8px;min-height:100vh}
 .page{display:none}
 .page.active{display:block;animation:pageIn .26s var(--ease) both}
 @keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 
 /* GLASS CARD */
-.glass-card{background:rgba(255,255,255,.88);border:1px solid var(--glass-border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-soft),var(--shadow-inset);margin-bottom:18px}
-.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:18px}
-.kpi-card{position:relative;background:rgba(255,255,255,.88);border:1px solid var(--glass-border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-soft),var(--shadow-inset);overflow:hidden;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.glass-card{background:rgba(255,255,255,.88);border:1px solid var(--glass-border);border-radius:0;padding:12px;box-shadow:var(--shadow-soft),var(--shadow-inset);margin-bottom:8px}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-bottom:8px}
+.kpi-card{position:relative;background:rgba(255,255,255,.88);border:1px solid var(--glass-border);border-radius:0;padding:12px 16px;box-shadow:var(--shadow-soft),var(--shadow-inset);overflow:hidden;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--kpi-accent, var(--grad-prime))}
 .kpi-card.kpi-blue{--kpi-accent:var(--grad-prime)}
 .kpi-card.kpi-gold{--kpi-accent:var(--grad-gold)}
 .kpi-card.kpi-red{--kpi-accent:var(--grad-red)}
 .kpi-card.kpi-green{--kpi-accent:var(--grad-green)}
-.kpi-icon{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;background:var(--kpi-accent, var(--grad-prime));box-shadow:0 6px 16px rgba(26,74,110,.22)}
+.kpi-icon{width:42px;height:42px;border-radius:0;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;background:var(--kpi-accent, var(--grad-prime));box-shadow:0 6px 16px rgba(26,74,110,.22)}
 .kpi-val{font-family:var(--font-head);font-size:2.1rem;font-weight:700;color:var(--text-1);letter-spacing:-.03em}
-.kpi-label{font-size:.78rem;color:var(--text-2);margin-top:5px;text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+.kpi-label{font-size:1.1rem;color:var(--text-2);margin-top:5px;text-transform:uppercase;letter-spacing:.6px;font-weight:600}
 .donut-wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 .donut-chart{width:150px;height:150px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-inset)}
 .donut-center{width:92px;height:92px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:var(--shadow-soft)}
 .donut-center .dc-val{font-family:var(--font-head);font-size:1.5rem;font-weight:800;color:var(--text-1)}
-.donut-center .dc-label{font-size:.62rem;color:var(--text-3);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.donut-center .dc-label{font-size:1.1rem;color:var(--text-3);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
 .donut-legend{display:flex;flex-direction:column;gap:12px;flex:1;min-width:140px}
-.donut-legend-row{display:grid;grid-template-columns:150px 1fr 90px;align-items:center;gap:14px;font-size:.82rem;color:var(--text-2)}
+.donut-legend-row{display:grid;grid-template-columns:150px 1fr 90px;align-items:center;gap:14px;font-size:1.1rem;color:var(--text-2)}
 .donut-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:8px}
-.donut-bar-track{width:100%;height:8px;background:rgba(15,23,42,.07);border-radius:8px;overflow:hidden}
-.donut-bar-fill{height:100%;border-radius:8px;transition:width .5s var(--ease)}
+.donut-bar-track{width:100%;height:8px;background:rgba(15,23,42,.07);border-radius:0;overflow:hidden}
+.donut-bar-fill{height:100%;border-radius:0;transition:width .5s var(--ease)}
 
 /* TABLE */
-.table-wrap{overflow-x:auto;border-radius:var(--radius)}
-#page-bills .table-wrap, #page-parties .table-wrap, #page-reports .table-wrap, #page-credit .table-wrap{max-height:65vh;overflow-y:auto}
-#billsTable > thead th, #partiesTable > thead th, #reportsTable > thead th, #creditTable > thead th{position:sticky;top:0;z-index:2;background:#e9f2f8}
-table{width:100%;border-collapse:collapse}
+.table-wrap{overflow:auto;max-height:70vh;border:3px solid #0d2a3e;border-radius:0}
+table{width:100%;border-collapse:separate;border-spacing:0}
+th,td{text-align:center;vertical-align:middle;border-right:2px solid #1a4a6e;border-bottom:2px solid #1a4a6e}
+th:last-child,td:last-child{border-right:none}
+thead th{position:sticky;top:0;z-index:3;background:#d6e8f3}
+thead th{border-bottom:3px solid #0d2a3e}
+td table thead th{position:static}
 thead tr{background:rgba(26,74,110,.05)}
-thead th{padding:11px 12px;font-size:.86rem;color:var(--text-1);text-transform:uppercase;letter-spacing:.6px;font-weight:700;text-align:left;border-bottom:1.5px solid rgba(26,74,110,.12);white-space:nowrap}
+thead th{padding:11px 12px;font-size:1.1rem;color:var(--text-1);text-transform:uppercase;letter-spacing:.6px;font-weight:700;text-align:center;border-bottom:1.5px solid rgba(26,74,110,.12);white-space:nowrap}
 thead th.sortable{cursor:pointer;user-select:none}
 thead th.sortable:hover{color:var(--accent)}
-.sort-icon{font-size:.7rem;opacity:.6}
-.col-filter{width:100%;padding:6px 8px;font-size:.78rem;border-radius:8px;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.75);outline:none;font-weight:400;text-transform:none;letter-spacing:0}
-.filter-panel{background:rgba(255,255,255,.88);border:1px solid var(--glass-border);border-radius:var(--radius);padding:16px 20px;margin-bottom:16px;box-shadow:var(--shadow-soft),var(--shadow-inset);display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.filter-field label{display:block;font-size:.68rem;font-weight:700;color:var(--text-2);text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px}
-.filter-field input,.filter-field select{width:100%;padding:8px 10px;font-size:.82rem;border-radius:var(--radius-xs);border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.8);outline:none}
+.sk{display:block;height:1.1rem;background:linear-gradient(90deg,#dbe9f3 25%,#f1f7fb 50%,#dbe9f3 75%);background-size:200% 100%;animation:skShimmer 1.2s linear infinite}
+@keyframes skShimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.sk-card{background:rgba(255,255,255,.88);border:1px solid var(--glass-border);padding:16px}
+.sk-card .sk+.sk{margin-top:10px}
+.tool-search{padding:6px 10px;border:1px solid rgba(15,23,42,.25);background:#fff;outline:none;font-size:1.1rem;width:220px}
+.page-tools{align-items:center;gap:6px;flex-wrap:wrap}
+.page-tools>div{display:flex;gap:6px}
+.glass-card:has(>.table-wrap),.glass-card:has(>b+.table-wrap){padding:8px}
+.donut-chart{width:190px!important;height:190px!important}
+.donut-center{width:130px!important;height:130px!important;text-align:center}
+.donut-center .dc-label{line-height:1.1;white-space:nowrap}
+.donut-legend-row{grid-template-columns:150px 1fr 140px!important}
+.donut-legend-row>*:last-child{white-space:nowrap;text-align:right}
+.sort-icon{font-size:1.1rem;opacity:.6}
+.col-filter{width:100%;padding:6px 8px;font-size:1.1rem;border-radius:0;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.75);outline:none;font-weight:400;text-transform:none;letter-spacing:0}
+.filter-panel{background:rgba(255,255,255,.88);border:1px solid var(--glass-border);border-radius:0;padding:8px 14px;margin-bottom:8px;box-shadow:var(--shadow-soft),var(--shadow-inset);display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.filter-field label{display:block;font-size:1.1rem;font-weight:700;color:var(--text-2);text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px}
+.filter-field input,.filter-field select{width:100%;padding:8px 10px;font-size:1.1rem;border-radius:0;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.8);outline:none}
 .filter-field.filter-clear{display:flex;align-items:flex-end}
 .info-chip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
-.info-chip{background:rgba(26,74,110,.06);border:1px solid rgba(26,74,110,.12);border-radius:var(--radius-sm);padding:10px 12px}
-.info-chip label{display:block;font-size:.62rem;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
-.info-chip .info-val{font-size:.92rem;font-weight:700;color:var(--text-1)}
-.history-item{padding:7px 0;border-bottom:1px solid rgba(15,23,42,.06);font-size:.82rem;color:var(--text-2)}
+.info-chip{background:rgba(26,74,110,.06);border:1px solid rgba(26,74,110,.12);border-radius:0;padding:10px 12px}
+.info-chip label{display:block;font-size:1.1rem;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+.info-chip .info-val{font-size:1.1rem;font-weight:700;color:var(--text-1)}
+.history-item{padding:7px 0;border-bottom:1px solid rgba(15,23,42,.06);font-size:1.1rem;color:var(--text-2)}
 .history-item:last-child{border-bottom:none}
-.history-date{font-size:.68rem;color:var(--text-3);font-weight:700;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px}
+.history-date{font-size:1.1rem;color:var(--text-3);font-weight:700;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px}
 tbody tr{border-bottom:1px solid rgba(26,74,110,.08)}
 tbody tr:hover{background:rgba(26,74,110,.04)}
-tbody td{padding:10px 12px;font-size:.86rem;color:var(--text-2);vertical-align:middle}
+tbody td{padding:10px 12px;font-size:1.1rem;color:var(--text-2);vertical-align:middle}
 .bal-cell{font-weight:700;color:var(--accent3)}
 .ac-wrap{position:relative}
-.ac-list{position:absolute;top:calc(100% + 6px);left:0;right:0;max-height:260px;overflow-y:auto;background:rgba(255,255,255,.97);border:1px solid var(--glass-border);border-radius:var(--radius-sm);box-shadow:var(--shadow-lg);z-index:20;display:none;padding:6px}
+.ac-list{position:absolute;top:calc(100% + 6px);left:0;right:0;max-height:260px;overflow-y:auto;background:rgba(255,255,255,.97);border:1px solid var(--glass-border);border-radius:0;box-shadow:var(--shadow-lg);z-index:20;display:none;padding:6px}
 .ac-list.show{display:block}
-.ac-item{padding:9px 12px;border-radius:10px;font-size:.86rem;font-weight:500;color:var(--text-1);cursor:pointer;transition:background .12s ease,color .12s ease}
+.ac-item{padding:9px 12px;border-radius:0;font-size:1.1rem;font-weight:500;color:var(--text-1);cursor:pointer;transition:background .12s ease,color .12s ease}
 .ac-item:hover,.ac-item.active{background:linear-gradient(135deg,rgba(26,74,110,.14),rgba(42,100,150,.09));color:var(--accent)}
-.ac-empty{padding:10px 12px;font-size:.82rem;color:var(--text-3)}
+.ac-empty{padding:10px 12px;font-size:1.1rem;color:var(--text-3)}
 #reportsKpiRow{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:1200px){#reportsKpiRow{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .pay-cell{font-weight:700;color:var(--accent4)}
@@ -149,35 +165,35 @@ tbody td{padding:10px 12px;font-size:.86rem;color:var(--text-2);vertical-align:m
 @media(max-width:700px){#reportsKpiRow{grid-template-columns:1fr}}
 
 /* BUTTONS */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 20px;border-radius:var(--radius-sm);font-size:.86rem;font-weight:600;cursor:pointer;border:none;letter-spacing:-.01em}
-.btn-sm{padding:8px 14px;font-size:.8rem;border-radius:var(--radius-xs)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 20px;border-radius:0;font-size:1.1rem;font-weight:600;cursor:pointer;border:none;letter-spacing:-.01em}
+.btn-sm{padding:8px 14px;font-size:1.1rem;border-radius:0}
 .btn-accent{background:var(--grad-prime);color:#fff;box-shadow:0 6px 18px rgba(26,74,110,.3),inset 0 1px 1px rgba(255,255,255,.35)}
 .btn-accent:hover{transform:translateY(-2px)}
 .btn-ghost{background:rgba(255,255,255,.5);border:1px solid var(--glass-border);color:var(--text-1);box-shadow:var(--shadow-inset)}
 .btn-ghost:hover{border-color:var(--border-glow);color:var(--accent)}
 
 /* ENHANCED BUTTON STYLES */
-.btn-table-action{background:linear-gradient(135deg,#2a6496,#1a4a6e);color:#fff;border:none;padding:6px 12px;border-radius:var(--radius-xs);font-size:.75rem;font-weight:600;cursor:pointer;box-shadow:0 2px 6px rgba(26,74,110,.25);transition:all .15s ease}
+.btn-table-action{background:linear-gradient(135deg,#2a6496,#1a4a6e);color:#fff;border:none;padding:6px 12px;border-radius:0;font-size:1.1rem;font-weight:600;cursor:pointer;box-shadow:0 2px 6px rgba(26,74,110,.25);transition:all .15s ease}
 .btn-table-action:hover{background:linear-gradient(135deg,#3a84c0,#2a6496);transform:translateY(-1px);box-shadow:0 4px 10px rgba(26,74,110,.35)}
-.btn-table-secondary{background:rgba(26,74,110,.08);color:var(--accent);border:1px solid rgba(26,74,110,.2);padding:6px 12px;border-radius:var(--radius-xs);font-size:.75rem;font-weight:600;cursor:pointer;transition:all .15s ease}
+.btn-table-secondary{background:rgba(26,74,110,.08);color:var(--accent);border:1px solid rgba(26,74,110,.2);padding:6px 12px;border-radius:0;font-size:1.1rem;font-weight:600;cursor:pointer;transition:all .15s ease}
 .btn-table-secondary:hover{background:rgba(26,74,110,.15);border-color:var(--accent)}
 
 /* DASHBOARD CHART & GRAPH STYLES */
-.dashboard-analytics{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-bottom:18px;align-items:start}
+.dashboard-analytics{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:8px;align-items:start}
 @media(max-width:900px){.dashboard-analytics{grid-template-columns:1fr}}
-.chart-card{background:rgba(255,255,255,.88);border:1px solid var(--glass-border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-soft),var(--shadow-inset)}
-.chart-title{font-size:.9rem;font-weight:700;color:var(--text-1);margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
+.chart-card{background:rgba(255,255,255,.88);border:1px solid var(--glass-border);border-radius:0;padding:12px;box-shadow:var(--shadow-soft),var(--shadow-inset)}
+.chart-title{font-size:1.1rem;font-weight:700;color:var(--text-1);margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
 .progress-bar-group{margin-bottom:14px}
-.progress-label-row{display:flex;justify-content:space-between;font-size:.78rem;font-weight:600;color:var(--text-2);margin-bottom:6px}
-.progress-track{width:100%;height:10px;background:rgba(26,74,110,.08);border-radius:10px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.05)}
-.progress-fill{height:100%;border-radius:10px;transition:width .6s var(--ease)}
+.progress-label-row{display:flex;justify-content:space-between;font-size:1.1rem;font-weight:600;color:var(--text-2);margin-bottom:6px}
+.progress-track{width:100%;height:10px;background:rgba(26,74,110,.08);border-radius:0;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.05)}
+.progress-fill{height:100%;border-radius:0;transition:width .6s var(--ease)}
 .fill-paid{background:var(--grad-green)}
 .fill-partial{background:var(--grad-prime)}
 .fill-pending{background:var(--grad-gold)}
 .fill-overdue{background:var(--grad-red)}
 
 /* BADGES */
-.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 11px;border-radius:20px;font-size:.72rem;font-weight:700}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 11px;border-radius:0;font-size:1.1rem;font-weight:700}
 .badge-gold{background:rgba(255,159,10,.14);color:#c93400;border:1px solid rgba(255,159,10,.28)}
 .badge-blue{background:rgba(26,74,110,.12);color:#0a84ff;border:1px solid rgba(26,74,110,.28)}
 .badge-green{background:rgba(48,209,88,.14);color:#248a3d;border:1px solid rgba(48,209,88,.28)}
@@ -186,7 +202,12 @@ tbody td{padding:10px 12px;font-size:.86rem;color:var(--text-2);vertical-align:m
 /* MODAL */
 .modal-overlay{position:fixed;inset:0;z-index:500;background:rgba(15,23,42,.25);backdrop-filter:blur(6px) saturate(120%);display:none;align-items:center;justify-content:center;padding:20px}
 .modal-overlay.show{display:flex}
-.modal{background:var(--glass-strong);backdrop-filter:blur(var(--blur-strong)) saturate(200%);border:1px solid var(--glass-border);border-radius:26px;width:100%;max-width:560px;max-height:95vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-lg),var(--shadow-inset);position:relative}
+.modal{width:90%!important;max-width:none!important;max-height:92vh!important}
+#viewPaymentLogsList,#pvPaymentLogsList,#blockedList{max-height:45vh!important}
+#viewModalOverlay,#partyViewModalOverlay{z-index:600}
+#pbTable th,#pbTable td{padding:8px 6px}
+#pbTable td{white-space:nowrap}
+.modal{background:var(--glass-strong);backdrop-filter:blur(var(--blur-strong)) saturate(200%);border:1px solid var(--glass-border);border-radius:0;width:100%;max-width:560px;max-height:95vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-lg),var(--shadow-inset);position:relative}
 .modal-header{flex:0 0 auto;padding:22px 26px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(15,23,42,.07)}
 .modal-body{flex:1 1 auto;overflow-y:auto;padding:22px 26px}
 .modal-footer{flex:0 0 auto;padding:14px 26px 22px;display:flex;justify-content:flex-end;gap:10px;border-top:1px solid rgba(15,23,42,.07)}
@@ -205,7 +226,7 @@ tbody td{padding:10px 12px;font-size:.86rem;color:var(--text-2);vertical-align:m
   .topbar{transition:left .3s var(--ease)}
   .main{transition:margin-left .3s var(--ease)}
   body.sb-collapsed .sidebar{transform:translateX(-280px)}
-  body.sb-collapsed .topbar{left:14px}
+  body.sb-collapsed .topbar{left:8px}
   body.sb-collapsed .main{margin-left:0}
 }
 #sidebarOverlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:99}
@@ -217,6 +238,15 @@ tbody td{padding:10px 12px;font-size:.86rem;color:var(--text-2);vertical-align:m
   .main{margin-left:0;padding-top:76px}
   #hamburgerBtn{display:inline-flex !important}
   #sidebarOverlay.show{z-index:150}
+  .topbar{position:sticky;top:0;height:auto;flex-wrap:wrap;gap:8px;padding:8px 12px}
+  .topbar>div:last-child{flex:1 1 100%;justify-content:flex-start}
+  .main{padding-top:8px}
+  .tool-search{width:100%;flex:1 1 160px}
+  #topTools{width:100%}
+  .modal{width:96%!important;max-width:none!important}
+  .donut-legend-row{grid-template-columns:110px 1fr auto!important}
+  .donut-chart{width:150px!important;height:150px!important}
+  .donut-center{width:100px!important;height:100px!important}
 }
 </style>
 </head>
@@ -276,13 +306,15 @@ tbody td{padding:10px 12px;font-size:.86rem;color:var(--text-2);vertical-align:m
       <div class="topbar-title" id="pageTitle">Dashboard</div>
     </div>
     <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-      <div id="dashHeaderFilters" style="display:flex; align-items:center; gap:6px;">
-        <input type="text" id="dashGlobalSearch" placeholder="Search..." oninput="handleDashFilter()" style="padding:6px 10px; border-radius:10px; border:1px solid rgba(15,23,42,.1); background:rgba(255,255,255,.7); outline:none; font-size:.76rem; width:110px;">
-        <input list="partiesList" type="text" id="dfParty" placeholder="Party" oninput="handleDashFilter()" style="padding:6px 10px; border-radius:10px; border:1px solid rgba(15,23,42,.1); background:rgba(255,255,255,.7); outline:none; font-size:.76rem; width:90px;">
-        <input type="date" id="dfDueFrom" title="Due Date From" oninput="handleDashFilter()" style="padding:6px 6px; border-radius:10px; border:1px solid rgba(15,23,42,.1); background:rgba(255,255,255,.7); outline:none; font-size:.72rem; width:118px;">
-        <input type="date" id="dfDueTo" title="Due Date To" oninput="handleDashFilter()" style="padding:6px 6px; border-radius:10px; border:1px solid rgba(15,23,42,.1); background:rgba(255,255,255,.7); outline:none; font-size:.72rem; width:118px;">
-        <button class="btn btn-sm btn-ghost" style="padding:6px 10px; font-size:.72rem;" onclick="clearDashFilters()">Clear</button>
-        <button class="btn btn-sm btn-ghost" style="padding:6px 10px; font-size:.72rem;" onclick="exportDashboardXlsx()">⬇ Export</button>
+      <button class="btn btn-sm btn-ghost" id="filterToggleBtn" onclick="toggleFilters()" style="display:none">Hide Filters</button>
+      <div id="topTools" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;"></div>
+      <div id="dashHeaderFilters" style="display:flex; align-items:center; gap:8px;flex-wrap:wrap;">
+        <input type="text" id="dashGlobalSearch" placeholder="Search..." oninput="handleDashFilter()" style="padding:6px 10px; border-radius:0; border:1px solid rgba(15,23,42,.1); background:rgba(255,255,255,.7); outline:none; font-size:1.1rem; width:170px;">
+        <input list="partiesList" type="text" id="dfParty" placeholder="Party" oninput="handleDashFilter()" style="padding:6px 10px; border-radius:0; border:1px solid rgba(15,23,42,.1); background:rgba(255,255,255,.7); outline:none; font-size:1.1rem; width:150px;">
+        <input type="date" id="dfDueFrom" title="Due Date From" oninput="handleDashFilter()" style="padding:6px 6px; border-radius:0; border:1px solid rgba(15,23,42,.1); background:rgba(255,255,255,.7); outline:none; font-size:1.1rem; width:150px;">
+        <input type="date" id="dfDueTo" title="Due Date To" oninput="handleDashFilter()" style="padding:6px 6px; border-radius:0; border:1px solid rgba(15,23,42,.1); background:rgba(255,255,255,.7); outline:none; font-size:1.1rem; width:150px;">
+        <button class="btn btn-sm btn-ghost" style="padding:6px 10px; font-size:1.1rem;" onclick="clearDashFilters()">Clear</button>
+        <button class="btn btn-sm btn-ghost" style="padding:6px 10px; font-size:1.1rem;" onclick="exportDashboardXlsx()">⬇ Export</button>
       </div>
       <button class="btn btn-sm btn-ghost" id="refreshBtn" onclick="refreshAll()">⟳ Refresh</button>
     </div>
@@ -304,7 +336,7 @@ tbody td{padding:10px 12px;font-size:.86rem;color:var(--text-2);vertical-align:m
         </div>
         <div class="chart-card">
           <div class="chart-title">Quick Health Insights</div>
-          <div id="quickInsights" style="font-size:0.85rem; color:var(--text-2); display:flex; flex-direction:column; gap:12px;"></div>
+          <div id="quickInsights" style="font-size:1.1rem; color:var(--text-2); display:flex; flex-direction:column; gap:12px;"></div>
         </div>
       </div>
 
@@ -334,8 +366,8 @@ tbody td{padding:10px 12px;font-size:.86rem;color:var(--text-2);vertical-align:m
 
     <!-- BILLS -->
     <div class="page" id="page-bills">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
-        <input type="text" id="billsGlobalSearch" placeholder="Global search — searches every column..." oninput="handleBillsFilter()" style="padding:10px 14px; border-radius:var(--radius-sm); border:1px solid rgba(15,23,42,.1); background:rgba(255,255,255,.7); outline:none; font-size:0.85rem; width:280px;">
+      <div class="page-tools" data-for="bills" style="display:none">
+        <input type="text" id="billsGlobalSearch" placeholder="Global search — searches every column..." oninput="handleBillsFilter()" class="tool-search">
         <button class="btn btn-sm btn-ghost" onclick="exportBillsXlsx()">⬇ Export Excel</button>
       </div>
       <div class="filter-panel">
@@ -385,15 +417,14 @@ tbody td{padding:10px 12px;font-size:.86rem;color:var(--text-2);vertical-align:m
             <tbody></tbody>
           </table>
         </div>
-        <div id="billsPagination" style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:0.85rem; color:var(--text-2);"></div>
       </div>
     </div>
 
     <!-- PARTY CREDIT DAYS -->
     <div class="page" id="page-credit">
-      <div style="display:flex; justify-content:flex-end; align-items:center; margin-bottom:16px;">
-        <button class="btn btn-sm btn-ghost" onclick="exportCreditXlsx()" style="margin-right:10px;">⬇ Export Excel</button>
-        <input type="text" id="creditGlobalSearch" placeholder="Global search — searches every column..." oninput="renderCreditTable()" style="padding:10px 14px; border-radius:var(--radius-sm); border:1px solid rgba(15,23,42,.1); background:rgba(255,255,255,.7); outline:none; font-size:0.85rem; width:280px;">
+      <div class="page-tools" data-for="credit" style="display:none">
+        <button class="btn btn-sm btn-ghost" onclick="exportCreditXlsx()">⬇ Export Excel</button>
+        <input type="text" id="creditGlobalSearch" placeholder="Global search — searches every column..." oninput="renderCreditTable()" class="tool-search">
       </div>
       <div class="filter-panel">
         <div class="filter-field"><label>Source</label>
@@ -427,20 +458,19 @@ tbody td{padding:10px 12px;font-size:.86rem;color:var(--text-2);vertical-align:m
             <tbody></tbody>
           </table>
         </div>
-        <div id="creditCount" style="margin-top:14px; font-size:0.85rem; color:var(--text-2);"></div>
       </div>
     </div>
 
     <!-- REPORTS -->
     <div class="page" id="page-reports">
       <div class="kpi-grid" id="reportsKpiRow"></div>
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; gap:10px;">
+      <div class="page-tools" data-for="reports" style="display:none">
         <div style="display:flex; gap:8px;">
           <button class="btn btn-sm btn-accent" id="blockedBtn" onclick="openBlockModal()" style="display:none;">Blocked Parties (0)</button>
           <button class="btn btn-sm btn-ghost" onclick="exportReportsXlsx()">⬇ Export Excel</button>
           <button class="btn btn-sm btn-ghost" onclick="openGstModal()">⏸️ GST On Hold Parties</button>
         </div>
-        <input type="text" id="reportsGlobalSearch" placeholder="Global search — searches every column..." oninput="handleReportsFilter()" style="padding:10px 14px; border-radius:var(--radius-sm); border:1px solid rgba(15,23,42,.1); background:rgba(255,255,255,.7); outline:none; font-size:0.85rem; width:280px;">
+        <input type="text" id="reportsGlobalSearch" placeholder="Global search — searches every column..." oninput="handleReportsFilter()" class="tool-search">
       </div>
       <div class="filter-panel">
         <div class="filter-field"><label>Party</label><input list="partiesList" type="text" id="rfParty" placeholder="Any party" oninput="handleReportsFilter()"></div>
@@ -496,9 +526,9 @@ tbody td{padding:10px 12px;font-size:.86rem;color:var(--text-2);vertical-align:m
 
     <!-- PARTIES -->
     <div class="page" id="page-parties">
-      <div style="display:flex; justify-content:flex-end; align-items:center; margin-bottom:16px;">
-        <button class="btn btn-sm btn-ghost" onclick="exportPartiesXlsx()" style="margin-right:10px;">⬇ Export Excel</button>
-        <input type="text" id="partiesGlobalSearch" placeholder="Global search — searches every column..." oninput="handlePartiesFilter()" style="padding:10px 14px; border-radius:var(--radius-sm); border:1px solid rgba(15,23,42,.1); background:rgba(255,255,255,.7); outline:none; font-size:0.85rem; width:280px;">
+      <div class="page-tools" data-for="parties" style="display:none">
+        <button class="btn btn-sm btn-ghost" onclick="exportPartiesXlsx()">⬇ Export Excel</button>
+        <input type="text" id="partiesGlobalSearch" placeholder="Global search — searches every column..." oninput="handlePartiesFilter()" class="tool-search">
       </div>
       <div class="filter-panel">
         <div class="filter-field"><label>Party</label><input type="text" id="pfParty" placeholder="Any" oninput="handlePartiesFilter()"></div>
@@ -533,21 +563,37 @@ tbody td{padding:10px 12px;font-size:.86rem;color:var(--text-2);vertical-align:m
             <tbody></tbody>
           </table>
         </div>
-        <div id="partiesPagination" style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:0.85rem; color:var(--text-2);"></div>
       </div>
     </div>
   </div>
 </div>
 
 <!-- VIEW COLLECTION LOGS MODAL -->
+<div class="modal-overlay" id="partyBillsModalOverlay">
+  <div class="modal" style="width:96%; max-width:none; max-height:94vh;">
+    <div class="modal-header"><h3>Pending Bills — <span id="pbPartyLabel"></span></h3></div>
+    <div class="modal-body">
+      <div class="table-wrap" id="pbTableWrap" style="max-height:68vh; overflow-x:hidden;">
+        <table id="pbTable">
+          <thead><tr><th>Bill No</th><th>Bill Date</th><th>Amount</th><th>Paid</th><th>Balance</th><th>Due Date</th><th>Status</th><th>Overdue Days</th><th>Ageing</th><th>Action</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closePartyBillsModal()">Close</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-overlay" id="viewModalOverlay">
-  <div class="modal" style="max-width:720px; max-height:95vh;">
+  <div class="modal" style="width:70%; max-width:none; max-height:90vh;">
     <div class="modal-header"><h3>Payment Details — <span id="viewBillLabel"></span></h3></div>
     <div class="modal-body">
       <div id="viewInfoGrid" class="info-chip-grid"></div>
       <div>
-        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;" onclick="toggleFuSection('viewPaymentLogsList','viewPaymentArrow')"><span id="viewPaymentArrow">▸</span> Payment Logs</label>
-        <div id="viewPaymentLogsList" style="display:none; max-height:200px; overflow-y:auto; border:1px solid rgba(15,23,42,.08); border-radius:var(--radius-sm); padding:10px 14px; background:rgba(255,255,255,.5);"></div>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:1.1rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;" onclick="toggleFuSection('viewPaymentLogsList','viewPaymentArrow')"><span id="viewPaymentArrow">▸</span> Payment Logs</label>
+        <div id="viewPaymentLogsList" style="display:none; max-height:200px; overflow-y:auto; border:1px solid rgba(15,23,42,.08); border-radius:0; padding:10px 14px; background:rgba(255,255,255,.5);"></div>
       </div>
     </div>
     <div class="modal-footer">
@@ -561,7 +607,7 @@ tbody td{padding:10px 12px;font-size:.86rem;color:var(--text-2);vertical-align:m
   <div class="modal" style="max-width:820px; max-height:95vh;">
     <div class="modal-header"><h3>Blocked Parties</h3></div>
     <div class="modal-body">
-      <div style="font-size:.82rem; color:var(--text-3); margin-bottom:14px;">Bills of blocked parties are hidden from the Reports tab only.</div>
+      <div style="font-size:1.1rem; color:var(--text-3); margin-bottom:14px;">Bills of blocked parties are hidden from the Reports tab only.</div>
       <div style="display:flex; gap:8px; align-items:flex-end; margin-bottom:16px;">
         <div class="form-group ac-wrap" style="flex:1; margin-bottom:0;">
           <label>Party</label>
@@ -571,7 +617,7 @@ tbody td{padding:10px 12px;font-size:.86rem;color:var(--text-2);vertical-align:m
         <button class="btn btn-accent" onclick="addBlockedParty()">Add to Block List</button>
       </div>
       <div class="login-error" id="blockErr"></div>
-      <div id="blockedList" style="min-height:220px; max-height:450px; overflow-y:auto; border:1px solid rgba(15,23,42,.08); border-radius:var(--radius-sm); padding:6px 14px; background:rgba(255,255,255,.5);"></div>
+      <div id="blockedList" style="min-height:220px; max-height:450px; overflow-y:auto; border:1px solid rgba(15,23,42,.08); border-radius:0; padding:6px 14px; background:rgba(255,255,255,.5);"></div>
     </div>
     <div class="modal-footer">
       <button class="btn btn-ghost" onclick="closeBlockModal()">Cancel</button>
@@ -585,7 +631,7 @@ tbody td{padding:10px 12px;font-size:.86rem;color:var(--text-2);vertical-align:m
   <div class="modal" style="max-width:820px; max-height:95vh;">
     <div class="modal-header"><h3>GST On Hold Parties</h3><span id="gstModalTotal" style="font-weight:700; color:var(--accent3);"></span></div>
     <div class="modal-body">
-      <div style="font-size:.82rem; color:var(--text-3); margin-bottom:14px;">Parties with GST withheld, based on the selected bills in Reports. Click a party to see its bills.</div>
+      <div style="font-size:1.1rem; color:var(--text-3); margin-bottom:14px;">Parties with GST withheld, based on the selected bills in Reports. Click a party to see its bills.</div>
       <div class="table-wrap" style="max-height:450px; overflow-y:auto;">
         <table id="gstHoldTable">
           <thead><tr><th>Party</th><th>Bills</th><th>GST On Hold</th></tr></thead>
@@ -640,8 +686,8 @@ tbody td{padding:10px 12px;font-size:.86rem;color:var(--text-2);vertical-align:m
     <div class="modal-body">
       <div id="pvInfoGrid" class="info-chip-grid"></div>
       <div>
-        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.76rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;" onclick="toggleFuSection('pvPaymentLogsList','pvPaymentArrow')"><span id="pvPaymentArrow">▸</span> All Payment Logs</label>
-        <div id="pvPaymentLogsList" style="display:none; max-height:220px; overflow-y:auto; border:1px solid rgba(15,23,42,.08); border-radius:var(--radius-sm); padding:10px 14px; background:rgba(255,255,255,.5);"></div>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:1.1rem;font-weight:600;color:var(--text-2);letter-spacing:.3px;margin-bottom:8px;text-transform:uppercase;" onclick="toggleFuSection('pvPaymentLogsList','pvPaymentArrow')"><span id="pvPaymentArrow">▸</span> All Payment Logs</label>
+        <div id="pvPaymentLogsList" style="display:none; max-height:220px; overflow-y:auto; border:1px solid rgba(15,23,42,.08); border-radius:0; padding:10px 14px; background:rgba(255,255,255,.5);"></div>
       </div>
     </div>
     <div class="modal-footer">
@@ -722,6 +768,33 @@ function doLogout(){
   document.getElementById('loginPass').value = '';
 }
 
+function skRows(tableId, n){
+  const t = document.getElementById(tableId); if (!t) return;
+  const cols = t.querySelectorAll('thead th').length || 1;
+  const w = [60,45,70,50,65,40,55,60,45,70,50,65];
+  let h = '';
+  for (let i=0;i<n;i++){
+    h += '<tr class="sk-row">';
+    for (let c=0;c<cols;c++) h += '<td><span class="sk" style="width:'+w[(c+i)%w.length]+'%;margin:0 auto"></span></td>';
+    h += '</tr>';
+  }
+  t.querySelector('tbody').innerHTML = h;
+}
+function skCards(id, n){
+  const el = document.getElementById(id); if (!el) return;
+  el.innerHTML = Array.from({length:n}, ()=>'<div class="sk-card"><span class="sk" style="width:45%;height:2rem"></span><span class="sk" style="width:70%"></span></div>').join('');
+}
+function showSkeletons(){
+  skCards('kpiRow',4); skCards('bottomKpiRow',2); skCards('reportsKpiRow',5);
+  const lines = '<span class="sk" style="width:90%"></span>'.repeat(5).replace(/<\/span><span/g,'</span><span');
+  const sb = document.getElementById('statusBarChart');
+  if (sb) sb.innerHTML = '<div style="display:flex;gap:24px;align-items:center"><span class="sk" style="width:190px;height:190px;border-radius:50%;flex-shrink:0"></span><div style="flex:1">'+lines+'</div></div>';
+  const qi = document.getElementById('quickInsights');
+  if (qi) qi.innerHTML = lines;
+  ['agingTable','dashTable'].forEach(t=>skRows(t,5));
+  ['billsTable','partiesTable','reportsTable','creditTable'].forEach(t=>skRows(t,10));
+}
+
 function bootApp(){
   document.getElementById('loginScreen').style.display = 'none';
   document.getElementById('appShell').style.display = 'block';
@@ -731,6 +804,7 @@ function bootApp(){
   if (APP.viaSSO) document.getElementById('sbSignOut').style.display = 'none';
   document.getElementById('dashHeaderFilters').style.display = 'flex';
   document.getElementById('blockedBtn').style.display = (APP.role === 'ADMIN') ? '' : 'none';
+  showSkeletons();
   loadBills();
   loadConfig();
   loadBlockedParties();
@@ -742,6 +816,7 @@ function refreshAll(){
   btn.disabled = true;
   const label = btn.textContent;
   btn.textContent = '⟳ Refreshing...';
+  showSkeletons();
   Promise.resolve().then(()=>{ loadBills(); loadConfig(); loadBlockedParties(); loadTallySuppliers(); });
   setTimeout(()=>{ btn.disabled = false; btn.textContent = label; }, 800);
 }
@@ -758,6 +833,31 @@ function loadConfig(){
   }).api('getConfig', {});
 }
 
+const FILTERS_HIDDEN = {};
+function fitTables(){
+  document.querySelectorAll('.page.active .table-wrap').forEach(w=>{
+    if (w.closest('.modal, [id$="Modal"]')) return;
+    const r = w.getBoundingClientRect();
+    const z = (w.offsetHeight && r.height) ? r.height / w.offsetHeight : 1;
+    const avail = window.innerHeight - r.top - 24;
+    if (avail > 150) w.style.maxHeight = (avail / (z || 1)) + 'px';
+  });
+}
+function applyFilterVisibility(){
+  const name = (document.querySelector('.page.active')||{id:'page-dashboard'}).id.replace('page-','');
+  const hidden = !!FILTERS_HIDDEN[name];
+  const panel = document.querySelector('#page-'+name+' .filter-panel');
+  if (panel) panel.style.display = hidden ? 'none' : '';
+  document.getElementById('filterToggleBtn').style.display = (name === 'dashboard') ? 'none' : '';
+  document.getElementById('filterToggleBtn').textContent = hidden ? 'Show Filters' : 'Hide Filters';
+  fitTables();
+}
+function toggleFilters(){
+  const name = document.querySelector('.page.active').id.replace('page-','');
+  FILTERS_HIDDEN[name] = !FILTERS_HIDDEN[name];
+  applyFilterVisibility();
+}
+window.addEventListener('resize', fitTables);
 function showPage(name){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
@@ -766,6 +866,11 @@ function showPage(name){
   const titles = { dashboard:'Dashboard', bills:'Bill Wise View', parties:'Party Wise View', reports:'Reports', credit:'Party Master' };
   document.getElementById('pageTitle').textContent = titles[name] || (name.charAt(0).toUpperCase()+name.slice(1));
   document.getElementById('dashHeaderFilters').style.display = (name === 'dashboard') ? 'flex' : 'none';
+  document.querySelectorAll('.page-tools').forEach(t=>t.style.display='none');
+  const tools = document.querySelector('.page-tools[data-for="'+name+'"]');
+  if (tools){ document.getElementById('topTools').appendChild(tools); tools.style.display='flex'; }
+  applyFilterVisibility();
+  setTimeout(fitTables, 350);
   closeSidebar();
 }
 
@@ -852,6 +957,25 @@ function clearPartiesFilters(){
   handlePartiesFilter();
 }
 
+function openPartyBillsModal(party){
+  const bills = APP.bills.filter(b => b.party === party && getDisplayStatus(b) !== 'PAID');
+  document.getElementById('pbPartyLabel').textContent = party;
+  document.querySelector('#pbTable tbody').innerHTML = bills.map(b => {
+    const amt = Number(b.billAmount)||0, bal = Number(b.balanceAmount)||0, paid = amt - bal;
+    return `<tr>
+      <td>${escapeHtml(b.billNo)}</td><td>${fmtDate(b.billDate)}</td>
+      <td>₹${amt.toLocaleString('en-IN')}</td><td>₹${paid.toLocaleString('en-IN')}</td>
+      <td class="bal-cell">₹${bal.toLocaleString('en-IN')}</td><td>${fmtDate(b.dueDate)}</td>
+      <td><span class="badge ${displayBadgeClass(getDisplayStatus(b))}">${getDisplayStatus(b)}</span></td>
+      <td>${getOverdueDays(b) !== '' ? getOverdueDays(b) + ' days' : '—'}</td>
+      <td>${escapeHtml(getAgeingBucket(b))}</td>
+      <td><button class="btn-table-secondary" onclick="openViewModal('${b.id}')">View</button></td>
+    </tr>`;
+  }).join('');
+  document.getElementById('partyBillsModalOverlay').classList.add('show');
+}
+function closePartyBillsModal(){ document.getElementById('partyBillsModalOverlay').classList.remove('show'); }
+
 function toggleExpandParty(party){
   APP.partiesExpanded[party] = !APP.partiesExpanded[party];
   renderPartiesTable();
@@ -898,56 +1022,18 @@ function renderPartiesTable(){
     const matchesStatus = !fStatus || m.displayStatus === fStatus;
     return m.displayStatus !== 'PAID' && matchesGlobal && matchesParty && matchesDueFrom && matchesDueTo && matchesStatus;
   });
-  if (searchVal) { summary.forEach(m => { APP.partiesExpanded[m.party] = true; }); }
   summary = applyPartiesSort(summary, APP.partiesSort);
   APP.partiesFiltered = summary;
 
-  const totalPages = Math.ceil(summary.length / APP.partiesPerPage) || 1;
-  if (APP.partiesPage > totalPages) APP.partiesPage = totalPages;
-  const start = (APP.partiesPage - 1) * APP.partiesPerPage;
-  const paginated = summary.slice(start, start + APP.partiesPerPage);
+  const start = 0;
+  const paginated = summary;
 
   const tbody = document.querySelector('#partiesTable tbody');
   tbody.innerHTML = paginated.map(m => {
-    const expanded = !!APP.partiesExpanded[m.party];
-    const partyBills = APP.bills.filter(b => b.party === m.party && getDisplayStatus(b) !== 'PAID');
-    const detailRow = expanded ? `
-      <tr><td colspan="12" style="background:rgba(26,74,110,.04); padding:10px 14px;">
-        <table style="width:100%;">
-          <thead><tr>
-            <th style="font-size:.72rem;">Bill No</th>
-            <th style="font-size:.72rem;">Bill Date</th>
-            <th style="font-size:.72rem;">Amount</th>
-            <th style="font-size:.72rem;">Paid</th>
-            <th style="font-size:.72rem;">Balance</th>
-            <th style="font-size:.72rem;">Due Date</th>
-            <th style="font-size:.72rem;">Status</th>
-            <th style="font-size:.72rem;">Overdue Days</th>
-            <th style="font-size:.72rem;">Ageing</th>
-            <th style="font-size:.72rem;">Action</th>
-          </tr></thead>
-          <tbody>
-            ${partyBills.map(b => {
-              const amt = Number(b.billAmount)||0, bal = Number(b.balanceAmount)||0, paid = amt - bal;
-              return `<tr>
-                <td style="font-size:.8rem;">${escapeHtml(b.billNo)}</td>
-                <td style="font-size:.8rem;">${fmtDate(b.billDate)}</td>
-                <td style="font-size:.8rem;">₹${amt.toLocaleString('en-IN')}</td>
-                <td style="font-size:.8rem;">₹${paid.toLocaleString('en-IN')}</td>
-                <td class="bal-cell" style="font-size:.8rem;">₹${bal.toLocaleString('en-IN')}</td>
-                <td style="font-size:.8rem;">${fmtDate(b.dueDate)}</td>
-                <td><span class="badge ${displayBadgeClass(getDisplayStatus(b))}">${getDisplayStatus(b)}</span></td>
-                <td style="font-size:.8rem;">${getOverdueDays(b) !== '' ? getOverdueDays(b) + ' days' : '—'}</td>
-                <td style="font-size:.8rem;">${escapeHtml(getAgeingBucket(b))}</td>
-                <td><button class="btn-table-secondary" onclick="openViewModal('${b.id}')">View</button></td>
-              </tr>`;
-            }).join('')}
-          </tbody>
-        </table>
-      </td></tr>` : '';
+    const detailRow = '';
     return `
     <tr>
-      <td style="cursor:pointer;" onclick="toggleExpandParty('${escapeHtml(m.party)}')" title="${escapeHtml(m.remarks || '')}">${expanded?'▾':'▸'} ${escapeHtml(m.party)}</td>
+      <td style="cursor:pointer;" onclick="openPartyBillsModal('${escapeHtml(m.party)}')" title="${escapeHtml(m.remarks || '')}">▸ ${escapeHtml(m.party)}</td>
       <td>${m.bills}</td>
       <td>₹${m.billed.toLocaleString('en-IN')}</td>
       <td>₹${m.paid.toLocaleString('en-IN')}</td>
@@ -965,15 +1051,6 @@ function renderPartiesTable(){
       </td>
     </tr>${detailRow}`;
   }).join('');
-
-  document.getElementById('partiesPagination').innerHTML = `
-    <span>Showing ${summary.length ? start + 1 : 0} to ${Math.min(start + APP.partiesPerPage, summary.length)} of ${summary.length} entries</span>
-    <div style="display:flex; gap:6px;">
-      <button class="btn btn-sm btn-ghost" ${APP.partiesPage === 1 ? 'disabled style="opacity:0.5"' : ''} onclick="APP.partiesPage--; renderPartiesTable();">Prev</button>
-      <span style="padding:6px 10px; font-weight:600;">Page ${APP.partiesPage} of ${totalPages}</span>
-      <button class="btn btn-sm btn-ghost" ${APP.partiesPage >= totalPages ? 'disabled style="opacity:0.5"' : ''} onclick="APP.partiesPage++; renderPartiesTable();">Next</button>
-    </div>
-  `;
 }
 
 function populateStatusOptions(){
@@ -1089,16 +1166,14 @@ function renderBillsTable(){
   filtered = applySort(filtered, APP.billsSort);
   APP.billsFiltered = filtered;
 
-  const totalPages = Math.ceil(filtered.length / APP.billsPerPage) || 1;
-  if (APP.billsPage > totalPages) APP.billsPage = totalPages;
-  const start = (APP.billsPage - 1) * APP.billsPerPage;
-  const paginated = filtered.slice(start, start + APP.billsPerPage);
+  const start = 0;
+  const paginated = filtered;
 
   const tbody = document.querySelector('#billsTable tbody');
   tbody.innerHTML = paginated.map(b=>`
     <tr>
       <td>${escapeHtml(b.party)}</td><td>${escapeHtml(b.billNo)}</td><td>${escapeHtml(b.poNumber)}</td><td>${fmtDate(b.billDate)}</td>
-      <td>₹${Number(b.billAmount || 0).toLocaleString('en-IN')}</td><td class="bal-cell">₹${Number(b.balanceAmount || 0).toLocaleString('en-IN')}</td><td>${fmtDate(b.dueDate)}</td>'
+      <td>₹${Number(b.billAmount || 0).toLocaleString('en-IN')}</td><td class="bal-cell">₹${Number(b.balanceAmount || 0).toLocaleString('en-IN')}</td><td>${fmtDate(b.dueDate)}</td>
       <td><span class="badge ${displayBadgeClass(getDisplayStatus(b))}">${getDisplayStatus(b)}</span></td>
       <td>${getOverdueDays(b) !== '' ? getOverdueDays(b) + ' days' : '—'}</td>
       <td>${escapeHtml(getAgeingBucket(b))}</td>
@@ -1109,16 +1184,6 @@ function renderBillsTable(){
         </div>
       </td>
     </tr>`).join('');
-
-  // Render Pagination controls
-  document.getElementById('billsPagination').innerHTML = `
-    <span>Showing ${filtered.length ? start + 1 : 0} to ${Math.min(start + APP.billsPerPage, filtered.length)} of ${filtered.length} entries</span>
-    <div style="display:flex; gap:6px;">
-      <button class="btn btn-sm btn-ghost" ${APP.billsPage === 1 ? 'disabled style="opacity:0.5"' : ''} onclick="APP.billsPage--; renderBillsTable();">Prev</button>
-      <span style="padding:6px 10px; font-weight:600;">Page ${APP.billsPage} of ${totalPages}</span>
-      <button class="btn btn-sm btn-ghost" ${APP.billsPage >= totalPages ? 'disabled style="opacity:0.5"' : ''} onclick="APP.billsPage++; renderBillsTable();">Next</button>
-    </div>
-  `;
 }
 
 const CREDIT_COLS = ['Customer / Party Name','Credit Days','NEFT Only','GST Split'];
@@ -1233,10 +1298,6 @@ function renderCreditTable(){
         ? `<button class="btn-table-action" onclick="openAddPartyModal(${i})">Add to Party</button>`
         : `<button class="btn-table-secondary" onclick="openAddPartyModal(${i})">Edit</button>`}</td>
     </tr>`).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--text-3);">No parties found.</td></tr>';
-
-  document.getElementById('creditCount').textContent = fSource === 'tally'
-    ? `Showing ${rows.length} of ${base.length} Tally suppliers not in Party Master`
-    : `Showing ${rows.length} of ${base.length} parties`;
 }
 
 function updateBlockedBtn(){
@@ -1348,7 +1409,7 @@ function renderBlockedList(){
     <div class="history-item" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
       <span style="font-weight:600; color:var(--text-1);">${escapeHtml(p)}</span>
       <button class="btn-table-secondary" onclick="removeBlockedParty(${i})">Unblock</button>
-    </div>`).join('') : '<div style="font-size:.82rem;color:var(--text-3); padding:8px 0;">No parties blocked.</div>';
+    </div>`).join('') : '<div style="font-size:1.1rem;color:var(--text-3); padding:8px 0;">No parties blocked.</div>';
 }
 
 function saveBlockedParties(){
@@ -1515,16 +1576,16 @@ function renderGstModal(){
       <tr><td colspan="3" style="background:rgba(26,74,110,.04); padding:10px 14px;">
         <table style="width:100%;">
           <thead><tr>
-            <th style="font-size:.72rem;">Bill No</th><th style="font-size:.72rem;">Bill Date</th><th style="font-size:.72rem;">Due Date</th>
-            <th style="font-size:.72rem;">Amount</th><th style="font-size:.72rem;">Taxable</th><th style="font-size:.72rem;">GST On Hold</th>
+            <th style="font-size:1.1rem;">Bill No</th><th style="font-size:1.1rem;">Bill Date</th><th style="font-size:1.1rem;">Due Date</th>
+            <th style="font-size:1.1rem;">Amount</th><th style="font-size:1.1rem;">Taxable</th><th style="font-size:1.1rem;">GST On Hold</th>
           </tr></thead>
           <tbody>${g.bills.map(b => `<tr>
-            <td style="font-size:.8rem;">${escapeHtml(b.billNo)}</td>
-            <td style="font-size:.8rem;">${fmtDate(b.billDate)}</td>
-            <td style="font-size:.8rem;">${fmtDate(b.dueDate)}</td>
-            <td style="font-size:.8rem;">₹${Number(b.billAmount || 0).toLocaleString('en-IN')}</td>
-            <td style="font-size:.8rem;">₹${round2(b.taxableAmount).toLocaleString('en-IN')}</td>
-            <td class="bal-cell" style="font-size:.8rem;">₹${b.gstHold.toLocaleString('en-IN')}</td>
+            <td style="font-size:1.1rem;">${escapeHtml(b.billNo)}</td>
+            <td style="font-size:1.1rem;">${fmtDate(b.billDate)}</td>
+            <td style="font-size:1.1rem;">${fmtDate(b.dueDate)}</td>
+            <td style="font-size:1.1rem;">₹${Number(b.billAmount || 0).toLocaleString('en-IN')}</td>
+            <td style="font-size:1.1rem;">₹${round2(b.taxableAmount).toLocaleString('en-IN')}</td>
+            <td class="bal-cell" style="font-size:1.1rem;">₹${b.gstHold.toLocaleString('en-IN')}</td>
           </tr>`).join('')}</tbody>
         </table>
       </td></tr>` : '';
@@ -2007,10 +2068,10 @@ function openViewModal(billId){
   
 
   document.getElementById('viewPaymentLogsList').innerHTML = (bill && bill.payAmount && Number(bill.payAmount) > 0)
-    ? '<table style="width:100%;"><thead><tr><th style="font-size:.72rem;">Date</th><th style="font-size:.72rem;">Amount</th><th style="font-size:.72rem;">Mode</th></tr></thead><tbody>' +
-      `<tr><td style="font-size:.8rem;">${fmtDate(bill.payDate)}</td><td style="font-size:.8rem;">₹${Number(bill.payAmount||0).toLocaleString('en-IN')}</td><td style="font-size:.8rem;">${escapeHtml(bill.method)}</td></tr>` +
+    ? '<table style="width:100%;"><thead><tr><th style="font-size:1.1rem;">Date</th><th style="font-size:1.1rem;">Amount</th><th style="font-size:1.1rem;">Mode</th></tr></thead><tbody>' +
+      `<tr><td style="font-size:1.1rem;">${fmtDate(bill.payDate)}</td><td style="font-size:1.1rem;">₹${Number(bill.payAmount||0).toLocaleString('en-IN')}</td><td style="font-size:1.1rem;">${escapeHtml(bill.method)}</td></tr>` +
       '</tbody></table>'
-    : '<div style="font-size:.82rem;color:var(--text-3);">No payment recorded yet.</div>';
+    : '<div style="font-size:1.1rem;color:var(--text-3);">No payment recorded yet.</div>';
 }
 function closeViewModal(){ document.getElementById('viewModalOverlay').classList.remove('show'); }
 
@@ -2039,9 +2100,9 @@ function openPartyViewModal(party){
 
   const paidBills = partyBills.filter(b => b.payAmount && Number(b.payAmount) > 0).sort((a,b)=> new Date(b.payDate)-new Date(a.payDate));
   document.getElementById('pvPaymentLogsList').innerHTML = paidBills.length
-    ? '<table style="width:100%;"><thead><tr><th style="font-size:.72rem;">Bill No</th><th style="font-size:.72rem;">Date</th><th style="font-size:.72rem;">Amount</th><th style="font-size:.72rem;">Mode</th></tr></thead><tbody>' +
-      paidBills.map(b => `<tr><td style="font-size:.8rem;">${escapeHtml(b.billNo)}</td><td style="font-size:.8rem;">${fmtDate(b.payDate)}</td><td style="font-size:.8rem;">₹${Number(b.payAmount||0).toLocaleString('en-IN')}</td><td style="font-size:.8rem;">${escapeHtml(b.method)}</td></tr>`).join('') + '</tbody></table>'
-    : '<div style="font-size:.82rem;color:var(--text-3);">No payments recorded yet.</div>';
+    ? '<table style="width:100%;"><thead><tr><th style="font-size:1.1rem;">Bill No</th><th style="font-size:1.1rem;">Date</th><th style="font-size:1.1rem;">Amount</th><th style="font-size:1.1rem;">Mode</th></tr></thead><tbody>' +
+      paidBills.map(b => `<tr><td style="font-size:1.1rem;">${escapeHtml(b.billNo)}</td><td style="font-size:1.1rem;">${fmtDate(b.payDate)}</td><td style="font-size:1.1rem;">₹${Number(b.payAmount||0).toLocaleString('en-IN')}</td><td style="font-size:1.1rem;">${escapeHtml(b.method)}</td></tr>`).join('') + '</tbody></table>'
+    : '<div style="font-size:1.1rem;color:var(--text-3);">No payments recorded yet.</div>';
 }
 function closePartyViewModal(){ document.getElementById('partyViewModalOverlay').classList.remove('show'); }
 
