@@ -257,6 +257,52 @@ tbody td{padding:10px 12px;font-size:1.1rem;color:var(--text-2);vertical-align:m
   .donut-chart{width:150px!important;height:150px!important}
   .donut-center{width:100px!important;height:100px!important}
 }
+
+/* MOBILE / TABLET */
+@media(max-width:900px){
+  .topbar{padding:6px 10px;gap:6px;min-height:0}
+  .topbar-title{font-size:1rem}
+  #topTools{width:100%;flex-wrap:nowrap!important;overflow-x:auto;justify-content:flex-start!important;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  #topTools .page-tools{display:flex;flex-wrap:nowrap;gap:6px;flex:0 0 auto}
+  #topTools .btn,#topTools .btn-sm{padding:6px 10px;font-size:.9rem;white-space:nowrap;flex:0 0 auto}
+  #topTools .tool-search{width:180px;flex:0 0 180px;font-size:.9rem}
+  .filter-panel{grid-template-columns:repeat(2,1fr);gap:8px}
+  .filter-field label{font-size:.85rem}
+  .filter-field input,.filter-field select{font-size:.95rem;padding:6px 8px}
+  .table-wrap{max-height:65vh;-webkit-overflow-scrolling:touch}
+  thead th{padding:8px 8px;font-size:.85rem}
+  td{padding:6px 8px;font-size:.9rem;white-space:nowrap}
+  .btn-table-secondary,.btn-table-action{padding:5px 10px;font-size:.85rem}
+  .modal-overlay{padding:8px}
+  .modal-header{padding:14px 16px 10px}
+  .modal-header h3{font-size:1rem}
+  .modal-body{padding:14px 16px}
+  .modal-footer{padding:10px 16px 14px}
+  .info-chip-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+  .info-chip{padding:8px 10px}
+  .info-chip label{font-size:.8rem}
+  .info-chip .info-val{font-size:.95rem;overflow-wrap:anywhere}
+}
+@media(max-width:900px){
+  /* row 1: menu + title; row 2: all tools in a single scrolling row */
+  .topbar-right{flex-wrap:nowrap!important;overflow-x:auto;gap:6px!important;-webkit-overflow-scrolling:touch}
+  .topbar-right>*{flex:0 0 auto}
+  #topTools{width:auto!important;flex-wrap:nowrap!important;overflow:visible!important}
+  #topTools .page-tools{flex-wrap:nowrap}
+  .topbar-right .btn,.topbar-right .btn-sm{padding:6px 10px!important;font-size:.85rem!important;white-space:nowrap}
+  .topbar-right .tool-search{width:150px;flex:0 0 150px;font-size:.85rem}
+}
+@media(max-width:480px){
+  .filter-panel{grid-template-columns:1fr}
+  .info-chip-grid{grid-template-columns:1fr 1fr}
+  .modal{width:100%!important}
+}
+
+/* TRUNCATE PARTY COLUMN (main page tables only) */
+#dashTable td:nth-child(1),#billsTable td:nth-child(1),#partiesTable td:nth-child(1),#creditTable td:nth-child(1),#reportsTable td:nth-child(2){max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:900px){
+  #dashTable td:nth-child(1),#billsTable td:nth-child(1),#partiesTable td:nth-child(1),#creditTable td:nth-child(1),#reportsTable td:nth-child(2){max-width:140px}
+}
 </style>
 </head>
 <body>
@@ -314,7 +360,7 @@ tbody td{padding:10px 12px;font-size:1.1rem;color:var(--text-2);vertical-align:m
       <button class="btn btn-sm btn-ghost" id="hamburgerBtn" onclick="toggleSidebar()" title="Toggle sidebar" style="padding:8px 12px;">☰</button>
       <div class="topbar-title" id="pageTitle">Dashboard</div>
     </div>
-    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+    <div class="topbar-right" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
       <button class="btn btn-sm btn-ghost" id="filterToggleBtn" onclick="toggleFilters()" style="display:none">Hide Filters</button>
       <div id="topTools" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;"></div>
       <div id="dashHeaderFilters" style="display:flex; align-items:center; gap:8px;flex-wrap:wrap;">
@@ -1030,7 +1076,7 @@ function renderPartiesTable(){
     const detailRow = '';
     return `
     <tr>
-      <td style="cursor:pointer;" onclick="openPartyBillsModal('${escapeHtml(m.party)}')" title="${escapeHtml(m.remarks || '')}">▸ ${escapeHtml(m.party)}</td>
+      <td style="cursor:pointer;" onclick="openPartyBillsModal('${jsArg(m.party)}')" title="${escapeHtml(m.remarks || '')}">▸ ${escapeHtml(m.party)}</td>
       <td>${m.bills}</td>
       <td>₹${m.billed.toLocaleString('en-IN')}</td>
       <td>₹${m.paid.toLocaleString('en-IN')}</td>
@@ -1043,7 +1089,7 @@ function renderPartiesTable(){
       <td>${m.lastReceiptDate ? fmtDate(m.lastReceiptDate) : '—'}</td>
       <td>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="btn-table-secondary" onclick="openPartyViewModal('${escapeHtml(m.party)}')">View</button>
+          <button class="btn-table-secondary" onclick="openPartyViewModal('${jsArg(m.party)}')">View</button>
         </div>
       </td>
     </tr>${detailRow}`;
@@ -1838,9 +1884,20 @@ function fmtDate(d){
   return dt.toLocaleDateString('en-IN', { day: '2-digit', month: '2-digit', year: 'numeric' });
 }
 
+// show full text on hover for truncated table cells
+document.addEventListener('mouseover', e => {
+  const td = e.target.closest && e.target.closest('td');
+  if (td && !td.title && td.scrollWidth > td.clientWidth) td.title = td.textContent.trim();
+});
+
 function escapeHtml(str) {
-  if (!str) return '';
-  return String(str).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;').replace("'", '&#039;');
+  if (str === null || str === undefined || str === '') return '';
+  return String(str).replace(/[\r\n\t]+/g, ' ').trim().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+}
+// value for use inside an inline onclick='...' JS string (also HTML-attribute safe)
+function jsArg(str) {
+  const clean = String(str ?? '').replace(/[\r\n\t]+/g, ' ').trim().replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  return clean.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 function badgeClass(status){
