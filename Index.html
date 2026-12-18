@@ -200,18 +200,27 @@ tbody td{padding:10px 12px;font-size:1.1rem;color:var(--text-2);vertical-align:m
 .badge-red{background:rgba(255,69,58,.12);color:#d70015;border:1px solid rgba(255,69,58,.28)}
 
 /* MODAL */
-.modal-overlay{position:fixed;inset:0;z-index:500;background:rgba(15,23,42,.25);backdrop-filter:blur(6px) saturate(120%);display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay{position:fixed;inset:0;z-index:500;background:rgba(15,23,42,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:20px}
 .modal-overlay.show{display:flex}
 .modal{width:90%!important;max-width:none!important;max-height:92vh!important}
 #viewPaymentLogsList,#pvPaymentLogsList,#blockedList{max-height:45vh!important}
 #viewModalOverlay,#partyViewModalOverlay{z-index:600}
 #pbTable th,#pbTable td{padding:8px 6px}
 #pbTable td{white-space:nowrap}
-.modal{background:var(--glass-strong);backdrop-filter:blur(var(--blur-strong)) saturate(200%);border:1px solid var(--glass-border);border-radius:0;width:100%;max-width:560px;max-height:95vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-lg),var(--shadow-inset);position:relative}
+.modal{background:#f4f8fc;backdrop-filter:none;-webkit-backdrop-filter:none;opacity:1;border:1px solid var(--glass-border);border-radius:0;width:100%;max-width:560px;max-height:95vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-lg),var(--shadow-inset);position:relative}
 .modal-header{flex:0 0 auto;padding:22px 26px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(15,23,42,.07)}
 .modal-body{flex:1 1 auto;overflow-y:auto;padding:22px 26px}
 .modal-footer{flex:0 0 auto;padding:14px 26px 22px;display:flex;justify-content:flex-end;gap:10px;border-top:1px solid rgba(15,23,42,.07)}
 .modal-header h3{font-family:var(--font-head);font-size:1.15rem;color:var(--text-1);font-weight:700}
+/* MODAL READABILITY + TABLES (scoped to modal body) */
+.modal,.modal-header,.modal-body,.modal-footer{opacity:1}
+.modal{background:#f4f8fc!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.modal-body,.modal-body label,.modal-body td,.modal-body th{color:var(--text-1)}
+.modal-body .table-wrap,.modal-body #viewPaymentLogsList,.modal-body #pvPaymentLogsList{overflow-x:auto!important}
+.modal-body table{width:100%!important;min-width:max-content!important}
+.modal-body table thead th{position:static!important;white-space:nowrap!important;padding:8px 12px!important}
+.modal-body table td{padding:8px 12px!important;overflow-wrap:anywhere}
+#pbTable td{white-space:normal}
 .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 20px}
 @media(min-width:901px){
   #billModalOverlay .modal, #payModalOverlay .modal{max-width:640px}
@@ -382,18 +391,7 @@ tbody td{padding:10px 12px;font-size:1.1rem;color:var(--text-2);vertical-align:m
             <option value="">All</option>
           </select>
         </div>
-        <div class="filter-field"><label>Ageing</label>
-          <select id="bfAgeing" onchange="handleBillsFilter()">
-            <option value="">All</option>
-            <option value="Not Due">Not Due</option>
-            <option value="1-30">1-30 days</option>
-            <option value="31-60">31-60 days</option>
-            <option value="61-90">61-90 days</option>
-            <option value="90+">90+ days</option>
-            <option value="Paid">Paid</option>
-          </select>
-        </div>
-        <div class="filter-field filter-clear"><button class="btn btn-sm btn-ghost" onclick="clearBillsFilters()">Clear Filters</button></div>
+                <div class="filter-field filter-clear"><button class="btn btn-sm btn-ghost" onclick="clearBillsFilters()">Clear Filters</button></div>
       </div>
       <div class="glass-card">
         <div class="table-wrap">
@@ -409,8 +407,6 @@ tbody td{padding:10px 12px;font-size:1.1rem;color:var(--text-2);vertical-align:m
                 <th class="sortable" onclick="sortBills('dueDate')">Due Date <span id="sortIcon-dueDate" class="sort-icon"></span></th>
                 <th class="sortable" onclick="sortBills('status')">Status <span id="sortIcon-status" class="sort-icon"></span></th>
                 <th class="sortable" onclick="sortBills('overdueDays')">Overdue Days <span id="sortIcon-overdueDays" class="sort-icon"></span></th>
-                <th class="sortable" onclick="sortBills('ageing')">Ageing <span id="sortIcon-ageing" class="sort-icon"></span></th>
-                <th>Remarks</th>
                 <th>Action</th>
               </tr>
             </thead>
@@ -449,6 +445,7 @@ tbody td{padding:10px 12px;font-size:1.1rem;color:var(--text-2);vertical-align:m
             <thead>
               <tr>
                 <th class="sortable" onclick="sortCredit(0)">Party Name <span id="sortIcon-c-0" class="sort-icon"></span></th>
+                <th class="sortable" onclick="sortCredit(4)">Mobile No. <span id="sortIcon-c-4" class="sort-icon"></span></th>
                 <th class="sortable" onclick="sortCredit(1)">Credit Days <span id="sortIcon-c-1" class="sort-icon"></span></th>
                 <th class="sortable" onclick="sortCredit(2)">Payment Mode <span id="sortIcon-c-2" class="sort-icon"></span></th>
                 <th class="sortable" onclick="sortCredit(3)">GST Split <span id="sortIcon-c-3" class="sort-icon"></span></th>
@@ -653,8 +650,8 @@ tbody td{padding:10px 12px;font-size:1.1rem;color:var(--text-2);vertical-align:m
     <div class="modal-body">
       <div class="form-group"><label>Party Name</label><input id="apName" readonly style="background:rgba(26,74,110,.06);"></div>
       <div class="form-grid">
-        <!-- <div class="form-group"><label>Mobile No.</label><input id="apMobile" placeholder="Enter mobile no."></div> -->
-        <div class="form-group"><label>Credit Days (from Tally)</label><input id="apCredit" readonly style="background:rgba(26,74,110,.06);"></div>
+        <div class="form-group"><label>Mobile No. (Vendor Number from Tally)</label><input id="apMobile" readonly style="background:rgba(26,74,110,.06);"></div>
+        <div class="form-group"><label>Credit Days (from Bill Master)</label><input id="apCredit" readonly style="background:rgba(26,74,110,.06);"></div>
         <div class="form-group"><label>Payment Mode</label>
           <select id="apMode">
             <option value="">Select</option>
@@ -1083,7 +1080,6 @@ function clearBillsFilters(){
     const el = document.getElementById(id); if (el) el.value = '';
   });
   document.getElementById('bfStatus').value = '';
-  document.getElementById('bfAgeing').value = '';
   document.getElementById('billsGlobalSearch').value = '';
   handleBillsFilter();
 }
@@ -1091,7 +1087,7 @@ function clearBillsFilters(){
 function sortBills(key){
   if (APP.billsSort.key === key) APP.billsSort.dir *= -1;
   else { APP.billsSort.key = key; APP.billsSort.dir = 1; }
-  ['party','billNo','poNumber','billDate','billAmount','balanceAmount','dueDate','status','overdueDays','ageing'].forEach(k=>{
+  ['party','billNo','poNumber','billDate','billAmount','balanceAmount','dueDate','status','overdueDays'].forEach(k=>{
     document.getElementById('sortIcon-'+k).textContent = (k===key) ? (APP.billsSort.dir===1?'▲':'▼') : '';
   });
   renderBillsTable();
@@ -1143,12 +1139,11 @@ function renderBillsTable(){
   const fDueFrom = document.getElementById('bfDueFrom')?.value || '';
   const fDueTo = document.getElementById('bfDueTo')?.value || '';
   const fStatus = document.getElementById('bfStatus')?.value || '';
-  const fAgeing = document.getElementById('bfAgeing')?.value || '';
 
   let filtered = APP.bills.filter(b => getDisplayStatus(b) !== 'PAID').filter(b => {
     const rowText = [
       b.party, b.billNo, b.poNumber, fmtDate(b.billDate), b.billAmount, b.balanceAmount,
-      fmtDate(b.dueDate), getDisplayStatus(b), getOverdueDays(b), b.notes
+      fmtDate(b.dueDate), getDisplayStatus(b), getOverdueDays(b)
     ].map(v => String(v ?? '').toLowerCase()).join(' | ');
     const matchesGlobal = !searchVal || rowText.includes(searchVal);
     const matchesParty = !fParty || String(b.party||'').toLowerCase().includes(fParty);
@@ -1159,9 +1154,8 @@ function renderBillsTable(){
     const dueVal = b.dueDate ? String(b.dueDate).slice(0,10) : '';
     const matchesDueFrom = !fDueFrom || (dueVal && dueVal >= fDueFrom);
     const matchesDueTo = !fDueTo || (dueVal && dueVal <= fDueTo);
-    const matchesAgeing = !fAgeing || getAgeingBucket(b) === fAgeing;
     return matchesGlobal && matchesParty && matchesStatus && matchesBillNo && matchesPoNumber &&
-      matchesBillDate && matchesDueFrom && matchesDueTo && matchesAgeing;
+      matchesBillDate && matchesDueFrom && matchesDueTo;
   });
   filtered = applySort(filtered, APP.billsSort);
   APP.billsFiltered = filtered;
@@ -1176,8 +1170,6 @@ function renderBillsTable(){
       <td>₹${Number(b.billAmount || 0).toLocaleString('en-IN')}</td><td class="bal-cell">₹${Number(b.balanceAmount || 0).toLocaleString('en-IN')}</td><td>${fmtDate(b.dueDate)}</td>
       <td><span class="badge ${displayBadgeClass(getDisplayStatus(b))}">${getDisplayStatus(b)}</span></td>
       <td>${getOverdueDays(b) !== '' ? getOverdueDays(b) + ' days' : '—'}</td>
-      <td>${escapeHtml(getAgeingBucket(b))}</td>
-      <td>${escapeHtml(b.notes || '—')}</td>
       <td>
         <div style="display:flex; gap:6px;">
           <button class="btn-table-secondary" onclick="openViewModal('${b.id}')">View</button>
@@ -1186,7 +1178,7 @@ function renderBillsTable(){
     </tr>`).join('');
 }
 
-const CREDIT_COLS = ['Customer / Party Name','Credit Days','NEFT Only','GST Split'];
+const CREDIT_COLS = ['Customer / Party Name','Credit Days','NEFT Only','GST Split','Mobile No.'];
 
 function loadTallySuppliers(){
   google.script.run.withSuccessHandler(res=>{
@@ -1204,6 +1196,7 @@ function openAddPartyModal(i){
   APP.partyModalMode = r._tally ? 'add' : 'edit';
   document.getElementById('apTitle').textContent = r._tally ? 'Add to Party Master' : 'Edit Party';
   document.getElementById('apName').value = r['Customer / Party Name'];
+  document.getElementById('apMobile').value = r['Mobile No.'] || '—';
   document.getElementById('apCredit').value = (r['Credit Days'] !== '' && r['Credit Days'] !== null && r['Credit Days'] !== undefined) ? r['Credit Days'] + ' days' : 'Not set in Tally';
   document.getElementById('apMode').value = r._tally ? '' : (['NEFT','Cheque'].indexOf(r['NEFT Only']) > -1 ? r['NEFT Only'] : '');
   document.getElementById('apGst').value = String(r['GST Split'] || '').trim().toLowerCase() === 'yes' ? 'Yes' : 'No';
@@ -1271,7 +1264,7 @@ function renderCreditTable(){
     const existing = new Set(configRows.map(c => normName(c['Customer / Party Name'])));
     base = (APP.tallySuppliers || [])
       .filter(s => !existing.has(normName(s.name)))
-      .map(s => ({ 'Customer / Party Name': s.name, 'Credit Days': s.creditDays, 'NEFT Only': '', 'GST Split': '', _tally: true }));
+      .map(s => ({ 'Customer / Party Name': s.name, 'Credit Days': s.creditDays, 'Mobile No.': s.mobile, 'NEFT Only': '', 'GST Split': '', _tally: true }));
   } else {
     base = configRows;
   }
@@ -1291,13 +1284,14 @@ function renderCreditTable(){
   document.querySelector('#creditTable tbody').innerHTML = rows.length ? rows.map((c, i) => `
     <tr>
       <td>${cell(c['Customer / Party Name'])}</td>
+      <td>${cell(c['Mobile No.'])}</td>
       <td>${c['Credit Days'] !== '' && c['Credit Days'] !== undefined && c['Credit Days'] !== null ? c['Credit Days'] + ' days' : '—'}</td>
       <td>${cell(c['NEFT Only'])}</td>
       <td>${cell(c['GST Split'])}</td>
       <td>${c._tally
         ? `<button class="btn-table-action" onclick="openAddPartyModal(${i})">Add to Party</button>`
         : `<button class="btn-table-secondary" onclick="openAddPartyModal(${i})">Edit</button>`}</td>
-    </tr>`).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--text-3);">No parties found.</td></tr>';
+    </tr>`).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--text-3);">No parties found.</td></tr>';
 }
 
 function updateBlockedBtn(){
@@ -1719,8 +1713,8 @@ function exportCreditXlsx(){
   const rows = APP.creditView || [];
   if (!rows.length) return alert('No data to export.');
   const tally = (document.getElementById('cfSource')?.value || 'master') === 'tally';
-  downloadXlsx([{ name: 'Parties', rows: [['Party Name','Credit Days','Payment Mode','GST Split']].concat(rows.map(c => [
-    c['Customer / Party Name'] || '', c['Credit Days'] ?? '', c['NEFT Only'] || '', c['GST Split'] || ''
+  downloadXlsx([{ name: 'Parties', rows: [['Party Name','Mobile No.','Credit Days','Payment Mode','GST Split']].concat(rows.map(c => [
+    c['Customer / Party Name'] || '', c['Mobile No.'] || '', c['Credit Days'] ?? '', c['NEFT Only'] || '', c['GST Split'] || ''
   ])) }], tally ? 'Tally_Suppliers_Not_Added' : 'Party_Master');
 }
 
@@ -2057,7 +2051,7 @@ function openViewModal(billId){
   document.getElementById('viewInfoGrid').innerHTML = `
     <div class="info-chip"><label>Mobile No.</label><div class="info-val">${escapeHtml(phone)}</div></div>
     <div class="info-chip"><label>Bill Amount</label><div class="info-val">₹${amt.toLocaleString('en-IN')}</div></div>
-    <div class="info-chip"><label>Due Days</label><div class="info-val">${bill ? bill.dueDays : '—'}</div></div>
+    <div class="info-chip"><label>Due Days</label><div class="info-val">${bill && bill.dueDays !== '' && bill.dueDays !== undefined ? bill.dueDays + ' days' : '—'}</div></div>
     <div class="info-chip"><label>Due Date</label><div class="info-val">${bill ? fmtDate(bill.dueDate) : '—'}</div></div>
     <div class="info-chip"><label>Balance Due</label><div class="info-val">₹${bal.toLocaleString('en-IN')}</div></div>
     <div class="info-chip"><label>Paid</label><div class="info-val">₹${paid.toLocaleString('en-IN')}</div></div>

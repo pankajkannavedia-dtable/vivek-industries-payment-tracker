@@ -101,6 +101,42 @@ function _readMaster(name){
   return out;
 }
 
+// dueDays per party from BillMaster (latest bill with a numeric dueDays wins)
+function _billDueDays(b){
+  const keys = Object.keys(b);
+  const hk = keys.find(k => k.replace(/[\s_]/g,'').toLowerCase() === 'duedays');
+  const v = hk ? parseFloat(b[hk]) : NaN;
+  if (!isNaN(v)) return v;
+  const bd = new Date(b.billDate), dd = new Date(b.dueDate);
+  if (b.billDate && b.dueDate && !isNaN(bd) && !isNaN(dd)) return Math.round((dd - bd) / 86400000);
+  return '';
+}
+
+function _billDueDaysMap(){
+  const map = {};
+  try {
+    _readMaster('BillMaster').forEach(b => {
+      const k = String(b.party || '').trim().toLowerCase();
+      const d = _billDueDays(b);
+      if (k && d !== '') map[k] = d;
+    });
+  } catch (e) {}
+  return map;
+}
+
+// Vendor Number (Tally Suppliers column E) per party
+function _tallyMobileMap(){
+  const sh = SpreadsheetApp.openById(TALLY_SS_ID).getSheetByName('Suppliers');
+  const map = {};
+  if (!sh || sh.getLastRow() < 2) return map;
+  sh.getRange(2, 1, sh.getLastRow() - 1, 5).getValues().forEach(r => {
+    const k = String(r[0] || '').trim().toLowerCase();
+    const v = String(r[4] || '').trim();
+    if (k && v && !Object.prototype.hasOwnProperty.call(map, k)) map[k] = v;
+  });
+  return map;
+}
+
 function _tallyCreditMap(){
   const sh = SpreadsheetApp.openById(TALLY_SS_ID).getSheetByName('Suppliers');
   const map = {};
@@ -312,6 +348,7 @@ const OPS = {
           party: party,
           billNo: billNo,
           method: b.Method || '',
+          dueDays: _billDueDays(b),
           poNumber: (poMap[party.toLowerCase() + '|' + billNo] || []).join(', '),
           status: status === 'Not Due' ? 'Due' : status
         });
@@ -342,9 +379,12 @@ const OPS = {
 
   getConfig(){
     const tally = _tallyCreditMap();
+    const due = _billDueDaysMap();
+    const mob = _tallyMobileMap();
     return _readMaster('Config_Purchase').filter(c => String(c['Customer / Party Name'] || '').trim()).map(c => {
       const k = String(c['Customer / Party Name']).trim().toLowerCase();
-      c['Credit Days'] = Object.prototype.hasOwnProperty.call(tally, k) ? tally[k] : '';
+      c['Credit Days'] = Object.prototype.hasOwnProperty.call(due, k) ? due[k] : (Object.prototype.hasOwnProperty.call(tally, k) ? tally[k] : '');
+      c['Mobile No.'] = mob[k] || String(c['Mobile No.'] || '').trim();
       return c;
     });
   },
@@ -355,6 +395,7 @@ const OPS = {
     const last = sh.getLastRow();
     if (last < 2) return [];
     const vals = sh.getRange(2, 1, last - 1, 13).getValues();
+    const due = _billDueDaysMap();
     const seen = {};
     const out = [];
     vals.forEach(r => {
@@ -364,7 +405,11 @@ const OPS = {
       if (seen[k]) return;
       seen[k] = true;
       const m = String(r[12] || '').match(/\d+/);
-      out.push({ name, creditDays: m ? Number(m[0]) : '' });
+      out.push({
+        name,
+        creditDays: Object.prototype.hasOwnProperty.call(due, k) ? due[k] : (m ? Number(m[0]) : ''),
+        mobile: String(r[4] || '').trim()
+      });
     });
     return out;
   },
